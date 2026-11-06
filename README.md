@@ -1,124 +1,43 @@
-Nombre del repositorio:
-"gestor-adso"
 # Gestor ADSO
+Proyecto integrador SENA - ADSO. Aplicación web con PHP y Laravel (ABP).
 
-Repositorio del proyecto integrador **Gestor ADSO**, una aplicación web en desarrollo para apoyar la gestión en el contexto del programa de Análisis y Desarrollo de Software (ADSO). Este repositorio contiene actualmente la base de una aplicación Laravel y sus migraciones iniciales.
-
-Repositorio remoto: <https://github.com/Cami-Duquee019/gestor-adso.git>
-
-## Herramientas y versiones del equipo
-
-Las siguientes versiones se obtuvieron ejecutando los comandos en el equipo usado para este proyecto. Son resultados reales de ese equipo; pueden ser diferentes en otros computadores.
-
-### PHP
-
-Comando: `php -v`
-
-```text
-PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
-Copyright (c) The PHP Group
-Zend Engine v4.2.12, Copyright (c) Zend Technologies
-```
-
-### Composer
-
-Comando: `composer -V`
-
-```text
-Composer version 2.10.3 2026-08-27 13:34:23
-PHP version 8.2.12 (C:\xampp\php\php.exe)
-Run the "diagnose" command to get more detailed diagnostics output.
-```
-
-### Laravel
-
-Comando: `php artisan --version`
-
-```text
-Laravel Framework 12.69.3
-```
-
-### Git
-
-Comando: `git --version`
-
-```text
-git version 2.54.0.windows.1
-```
-
+## Versiones utilizadas (reales del equipo)
+- PHP: ____          (php -v)
+- Composer: ____     (composer -V)
+- Laravel: ____      (php artisan --version)
+- Git: ____          (git --version)
+- MariaDB/MySQL: XAMPP, versión ____
+- Sistema operativo: Windows ____
 
 ## Requisitos
+XAMPP (Apache, MariaDB, PHP, phpMyAdmin), Composer, Git, VS Code.
+PHP en PATH (C:\xampp\php). Extensiones: openssl, pdo_mysql,
+mbstring, fileinfo, zip.
 
-- PHP 8.2 o superior, Composer y Git.
-- Windows PowerShell para los comandos de configuración indicados abajo. En otros sistemas operativos, usa los comandos equivalentes.
-
-## Instalación y configuración
-
-Abre PowerShell y clona el repositorio:
-
-```powershell
-git clone 
-Set-Location gestor_adso
-```
-
-Si ya tienes el repositorio clonado, entra a su carpeta y continúa desde el siguiente paso. Instala las dependencias de PHP y crea `.env` solo si aún no existe:
-
-```powershell
+## Instalación
+git clone <url-del-repositorio> gestor-adso
+cd gestor-adso
 composer install
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-```
-
-Abre `.env` y verifica la configuración local. Para la base de datos predeterminada SQLite y cambiala a mysql, utiliza:
-
-```dotenv
-APP_NAME="Gestor ADSO"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-DB_CONNECTION=mysql
-```
-
-No es necesario definir `DB_DATABASE` para mysql: la configuración del proyecto usa `database/database.sqlite` por defecto. No publiques el archivo `.env` ni agregues credenciales reales al repositorio.
-
-Genera la clave de la aplicación y crea el archivo SQLite si todavía no existe:
-
-```powershell
+copy .env.example .env
 php artisan key:generate
-if (-not (Test-Path database\database.sqlite)) {
-    New-Item -ItemType File -Path database\database.sqlite | Out-Null
-}
-```
+
+## Variables de .env (sin valores sensibles)
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=gestor_adso
+DB_USERNAME=<usuario-local>
+DB_PASSWORD=<contrasena-local>
 
 ## Base de datos y migraciones
+1. Iniciar MySQL en XAMPP.
+2. Crear la base: gestor_adso (utf8mb4_unicode_ci).
+3. php artisan config:clear
+4. php artisan migrate
 
-Con `DB_CONNECTION=sqlite` y el archivo `database/database.sqlite` creado, ejecuta las migraciones:
-
-```powershell
-php artisan migrate
-```
-
-Las migraciones iniciales incluidas crean las tablas de usuarios, caché y trabajos en cola. Para revisar el estado de las migraciones:
-
-```powershell
-php artisan migrate:status
-```
-
-## Recursos del servidor
-
-
-
-Inicia el servidor de desarrollo de Laravel:
-
-```powershell
+## Ejecutar el proyecto
 php artisan serve
-```
+Abrir la URL que muestre la terminal (normalmente http://127.0.0.1:8000).
 
-
-
-## Evidencias del proceso
-
-Las salidas reales de las herramientas están registradas en la sección **Herramientas y versiones del equipo**. Para completar la evidencia visual del proceso, agrega capturas reales en `docs/evidencias/` que muestren:
-
-1. La configuración de `.env` y la base mysql creada. Oculta cualquier clave o dato sensible.
-2. La ejecución exitosa de `php artisan migrate` (y, si se desea, `php artisan migrate:status`).
-3. `php artisan serve` en ejecución y la aplicación abierta en el navegador
+## Evidencias Semana 1
+Ver documento de entrega individual (E1 a E14).
