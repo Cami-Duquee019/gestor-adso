@@ -35,6 +35,10 @@ DB_PASSWORD=<contrasena-local>
 3. php artisan config:clear
 4. php artisan migrate
 
+Para crear las cuentas iniciales, define `GESTOR_SEEDER_PASSWORD` en `.env` con una
+contraseña segura y ejecuta `php artisan db:seed`. El seeder no incluye contraseñas
+predeterminadas.
+
 ## Ejecutar el proyecto
 php artisan serve
 Abrir la URL que muestre la terminal (normalmente http://127.0.0.1:8000).

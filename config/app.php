@@ -41,6 +41,8 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    'seeder_password' => env('GESTOR_SEEDER_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

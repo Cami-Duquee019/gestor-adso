@@ -1,54 +1,81 @@
 <?php
  
 namespace App\Http\Controllers;
- 
+
+use App\Http\Requests\StoreUpdateAprendizRequest;
 use App\Models\Aprendiz;
 use Illuminate\Http\Request;
- 
+
 class AprendizController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $aprendices = Aprendiz::latest()->paginate(10);
-        return view('aprendices.index', compact('aprendices'));
+        $this->authorize('viewAny', Aprendiz::class);
+
+        $query = $request->query('q');
+        $q = \is_string($query) ? trim($query) : '';
+
+        $aprendices = Aprendiz::query()
+            ->when($q !== '', function ($query) use ($q) {
+                $query->where(function ($subquery) use ($q) {
+                    $subquery
+                        ->where('nombre', 'like', "%{$q}%")
+                        ->orWhere('documento', 'like', "%{$q}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('aprendices.index', compact('aprendices', 'q'));
     }
- 
+
     public function create()
     {
-        return view('aprendices.create');
+        $this->authorize('create', Aprendiz::class);
+
+        $aprendiz = new Aprendiz();
+
+        return view('aprendices.create', compact('aprendiz'));
     }
- 
-    public function store(Request $request)
+
+    public function store(StoreUpdateAprendizRequest $request)
     {
-        $data = $request->validate([
-            'nombre'    => ['required','string','max:120'],
-            'documento' => ['required','string','max:40','unique:aprendices,documento'],
-            'correo'    => ['required','email','max:120','unique:aprendices,correo'],
-            'ficha_id'  => ['nullable','integer'],
-        ]);
- 
-        Aprendiz::create($data);
- 
-        return redirect()->route('aprendices.index')->with('ok','Aprendiz creado');
+        $this->authorize('create', Aprendiz::class);
+
+        Aprendiz::create($request->validated());
+
+        return redirect()
+            ->route('aprendices.index')
+            ->with('ok', 'Aprendiz creado correctamente.');
     }
- 
-    public function show(Aprendiz $aprendiz)
-    {
-        abort(404);
-    }
- 
+
     public function edit(Aprendiz $aprendiz)
     {
-        abort(404);
+        $this->authorize('update', $aprendiz);
+
+        return view('aprendices.edit', compact('aprendiz'));
     }
- 
-    public function update(Request $r, Aprendiz $aprendiz)
+
+    public function update(StoreUpdateAprendizRequest $request, Aprendiz $aprendiz)
     {
-        abort(404);
+        $this->authorize('update', $aprendiz);
+
+        $aprendiz->update($request->validated());
+
+        return redirect()
+            ->route('aprendices.index')
+            ->with('ok', 'Aprendiz actualizado correctamente.');
     }
- 
+
     public function destroy(Aprendiz $aprendiz)
     {
-        abort(404);
+        $this->authorize('delete', $aprendiz);
+
+        $aprendiz->delete();
+
+        return redirect()
+            ->route('aprendices.index')
+            ->with('ok', 'Aprendiz eliminado correctamente.');
     }
 }
